@@ -39,3 +39,16 @@ out = {'id': os.path.basename(Q), 'title': info['title'], 'human': info['human_d
 os.makedirs('data', exist_ok=True)
 json.dump(out, open('data/licao.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
 print('data/licao.json gerado:', len(weeks), 'semanas')
+
+# Vídeos semanais (video.yml). O "target" de cada vídeo termina no número da lição.
+videos = json.load(open('data/videos.json', encoding='utf8')) if os.path.exists('data/videos.json') else {}
+if os.path.exists(Q + '/video.yml'):
+    achados = {}
+    for grupo in (yaml.safe_load(open(Q + '/video.yml', encoding='utf8')) or {}).get('video') or []:
+        for c in grupo.get('clips') or []:
+            m = re.search(r'/(\d{2})/?$', c.get('target') or '')
+            if m and str(c.get('src', '')).startswith('https://'):
+                achados.setdefault(str(int(m.group(1))), {'src': c['src'], 'thumb': c.get('thumbnail', ''), 'por': grupo.get('artist', '')})
+    videos[out['id']] = achados
+    print('data/videos.json:', len(achados), 'vídeos')
+json.dump(videos, open('data/videos.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
