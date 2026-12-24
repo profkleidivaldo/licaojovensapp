@@ -1,0 +1,60 @@
+name: Atualizar lição e quiz
+
+on:
+  # Automático: verifica a cada 6 horas (o commit só acontece se algo mudou).
+  schedule: [{cron: '15 */6 * * *'}]
+  # Automático: roda sozinho quando você envia este arquivo ou os scripts ao GitHub.
+  push:
+    paths: ['.github/workflows/atualizar.yml', 'tools/**']
+  # Manual (opcional): Actions → Run workflow.
+  workflow_dispatch:
+    inputs:
+      refazer_quiz:
+        description: 'Refazer quizzes que já existem? (sim/não)'
+        default: 'não'
+      quiz_a_partir_da_licao:
+        description: 'Se refazer: a partir de qual lição (1 = todas)'
+        default: '1'
+      quiz_semana:
+        description: 'Gerar o quiz só desta lição (número, vazio = a mais urgente)'
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atualizar
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install pyyaml
+      - name: Lição do trimestre (Adventech)
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/Adventech/sabbath-school-lessons.git /tmp/ss
+          git -C /tmp/ss sparse-checkout set src/pt
+          python tools/gerar_licao.py /tmp/ss/src/pt auto
+      - name: Quiz com IA (Groq gpt-oss) — 1 semana por execução (modo leve)
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        timeout-minutes: 10
+        run: |
+          EXTRA=""
+          if [ -n "${{ github.event.inputs.quiz_semana }}" ]; then EXTRA="--semana ${{ github.event.inputs.quiz_semana }}"; fi
+          if [ "${{ github.event.inputs.refazer_quiz }}" = "sim" ]; then
+            python -u tools/gerar_quiz.py --refazer --a-partir "${{ github.event.inputs.quiz_a_partir_da_licao || 1 }}" $EXTRA
+          else
+            python -u tools/gerar_quiz.py $EXTRA
+          fi
+        continue-on-error: true
+      - name: Salvar alterações
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add -A
+          git diff --cached --quiet || (git commit -m "Atualiza lição e quiz" && git pull --rebase -q && git push)
