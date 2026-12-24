@@ -121,6 +121,7 @@ mark.hl{background:var(--hl);color:inherit;border-radius:3px;padding:0 1px}
 .hero{border-radius:16px;overflow:hidden;background:var(--surf);border:1px solid var(--line);margin-bottom:16px}
 .hero img{display:block;width:100%;height:240px;object-fit:contain;padding:12px 0;background:var(--accs)}
 .hero.slim img{height:92px}
+.hero video{display:block;width:100%;aspect-ratio:16/9;background:#000}
 .hc{padding:14px 16px}
 .hc small{display:block;color:var(--mute);font-size:12px;margin-bottom:3px}
 .hc b{display:block;font:600 22px/1.25 Lora,Georgia,serif;margin-bottom:4px}
@@ -222,7 +223,7 @@ body.home #hm{display:none}
 <div id="tool" role="dialog" aria-live="polite"><span id="tl"></span><div class="tb"><button id="tc">Cancelar</button><button id="tg"></button></div></div>
 <script src="config.js"></script>
 <script>
-let D,CAP={},AUD={},QZ={};const BK=[["Gn","Gênesis",50],["Ex","Êxodo",40],["Lv","Levítico",27],["Nm","Números",36],["Dt","Deuteronômio",34],["Js","Josué",24],["Jz","Juízes",21],["Rt","Rute",4],["1Sm","1 Samuel",31],["2Sm","2 Samuel",24],["1Rs","1 Reis",22],["2Rs","2 Reis",25],["1Cr","1 Crônicas",29],["2Cr","2 Crônicas",36],["Ed","Esdras",10],["Ne","Neemias",13],["Et","Ester",10],["Jó","Jó",42],["Sl","Salmos",150],["Pv","Provérbios",31],["Ec","Eclesiastes",12],["Ct","Cantares",8],["Is","Isaías",66],["Jr","Jeremias",52],["Lm","Lamentações",5],["Ez","Ezequiel",48],["Dn","Daniel",12],["Os","Oséias",14],["Jl","Joel",3],["Am","Amós",9],["Ob","Obadias",1],["Jn","Jonas",4],["Mq","Miquéias",7],["Na","Naum",3],["Hc","Habacuque",3],["Sf","Sofonias",3],["Ag","Ageu",2],["Zc","Zacarias",14],["Ml","Malaquias",4],["Mt","Mateus",28],["Mc","Marcos",16],["Lc","Lucas",24],["Jo","João",21],["At","Atos",28],["Rm","Romanos",16],["1Co","1 Coríntios",16],["2Co","2 Coríntios",13],["Gl","Gálatas",6],["Ef","Efésios",6],["Fp","Filipenses",4],["Cl","Colossenses",4],["1Ts","1 Tessalonicenses",5],["2Ts","2 Tessalonicenses",3],["1Tm","1 Timóteo",6],["2Tm","2 Timóteo",4],["Tt","Tito",3],["Fm","Filemom",1],["Hb","Hebreus",13],["Tg","Tiago",5],["1Pe","1 Pedro",5],["2Pe","2 Pedro",3],["1Jo","1 João",5],["2Jo","2 João",1],["3Jo","3 João",1],["Jd","Judas",1],["Ap","Apocalipse",22]];
+let D,CAP={},AUD={},QZ={},VID={};const BK=[["Gn","Gênesis",50],["Ex","Êxodo",40],["Lv","Levítico",27],["Nm","Números",36],["Dt","Deuteronômio",34],["Js","Josué",24],["Jz","Juízes",21],["Rt","Rute",4],["1Sm","1 Samuel",31],["2Sm","2 Samuel",24],["1Rs","1 Reis",22],["2Rs","2 Reis",25],["1Cr","1 Crônicas",29],["2Cr","2 Crônicas",36],["Ed","Esdras",10],["Ne","Neemias",13],["Et","Ester",10],["Jó","Jó",42],["Sl","Salmos",150],["Pv","Provérbios",31],["Ec","Eclesiastes",12],["Ct","Cantares",8],["Is","Isaías",66],["Jr","Jeremias",52],["Lm","Lamentações",5],["Ez","Ezequiel",48],["Dn","Daniel",12],["Os","Oséias",14],["Jl","Joel",3],["Am","Amós",9],["Ob","Obadias",1],["Jn","Jonas",4],["Mq","Miquéias",7],["Na","Naum",3],["Hc","Habacuque",3],["Sf","Sofonias",3],["Ag","Ageu",2],["Zc","Zacarias",14],["Ml","Malaquias",4],["Mt","Mateus",28],["Mc","Marcos",16],["Lc","Lucas",24],["Jo","João",21],["At","Atos",28],["Rm","Romanos",16],["1Co","1 Coríntios",16],["2Co","2 Coríntios",13],["Gl","Gálatas",6],["Ef","Efésios",6],["Fp","Filipenses",4],["Cl","Colossenses",4],["1Ts","1 Tessalonicenses",5],["2Ts","2 Tessalonicenses",3],["1Tm","1 Timóteo",6],["2Tm","2 Timóteo",4],["Tt","Tito",3],["Fm","Filemom",1],["Hb","Hebreus",13],["Tg","Tiago",5],["1Pe","1 Pedro",5],["2Pe","2 Pedro",3],["1Jo","1 João",5],["2Jo","2 João",1],["3Jo","3 João",1],["Jd","Judas",1],["Ap","Apocalipse",22]];
 const DAYS=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
 const ALIAS={'Êx':1};BK.forEach((b,i)=>{ALIAS[b[0]]=i;ALIAS[b[1]]=i;ALIAS[b[1].replace(' ','')]=i});
 const REF=new RegExp('(?<![\\wÀ-ú])('+Object.keys(ALIAS).sort((a,b)=>b.length-a.length).join('|')+')\\.? ?(\\d{1,3}):(\\d{1,3})(?:[-–]\\d{1,3})?(?:(?:, ?| e )\\d{1,3}(?:[-–]\\d{1,3})?(?![:\\d]))*','g');
@@ -489,13 +490,13 @@ let chk=0,dchk=0;
 async function refreshData(force){
   if(!navigator.onLine||(!force&&Date.now()-dchk<6e5))return false;dchk=Date.now();
   const g=n=>fetchT('data/'+n+'.json',8000,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>null);
-  const [c,a,z]=await Promise.all([g('capas'),g('audios'),g('quiz')]),old=JSON.stringify([CAP,AUD,QZ]);
-  if(c)CAP=c;if(a)AUD=a;if(z)QZ=z;
-  return JSON.stringify([CAP,AUD,QZ])!=old;
+  const [c,a,z,v]=await Promise.all([g('capas'),g('audios'),g('quiz'),g('videos')]),old=JSON.stringify([CAP,AUD,QZ,VID]);
+  if(c)CAP=c;if(a)AUD=a;if(z)QZ=z;if(v)VID=v;
+  return JSON.stringify([CAP,AUD,QZ,VID])!=old;
 }
 async function autoSync(force){
   if(!navigator.onLine)return false;
-  try{if(await refreshData(force)&&D&&!(document.activeElement&&/^(TEXTAREA|INPUT)$/.test(document.activeElement.tagName)))draw()}catch(e){}
+  try{if(await refreshData(force)&&D&&![...document.querySelectorAll('video')].some(v=>!v.paused)&&!(document.activeElement&&/^(TEXTAREA|INPUT)$/.test(document.activeElement.tagName)))draw()}catch(e){}
   if(!force&&Date.now()-chk<36e5)return false;chk=Date.now();
   try{
     const f=await findQuarter();if(!f)return false;
@@ -519,7 +520,9 @@ const byN=(m,n)=>{const o=(m&&m[D.id])||{};return o[n]||o[String(n).padStart(2,'
 function hero(wi,di){
   if(di)return'';
   const w=D.weeks[wi],c=byN(CAP,w.n)||{},im=c.img||GH+D.id+'/cover.png',per=c.periodo||addDay(w.start,0,1)+' a '+addDay(w.end,0,1);
-  return`<div class="hero${di?' slim':''}"><img src="${esc(im)}" alt="Capa da lição ${w.n}" referrerpolicy="no-referrer" onerror="this.style.display='none'">${di?'':`<div class="hc"><small>Lição ${w.n} · ${esc(D.title)}</small><b>${esc(w.title)}</b><span>${per}${c.link?` · <a href="${esc(c.link)}" target="_blank" rel="noopener">ver no CPB mais ↗</a>`:''}</span></div>`}</div>`;
+  const v=byN(VID,w.n),at=x=>esc(x).replace(/"/g,'&quot;');
+  const topo=v?`<video controls playsinline preload="none" src="${at(v.src)}" poster="${at(v.thumb||im)}" onerror="toast('Não foi possível tocar o vídeo. Verifique a internet.')"></video>`:`<img src="${esc(im)}" alt="Capa da lição ${w.n}" referrerpolicy="no-referrer" onerror="this.style.display='none'">`;
+  return`<div class="hero${di?' slim':''}">${topo}${di?'':`<div class="hc"><small>Lição ${w.n} · ${esc(D.title)}</small><b>${esc(w.title)}</b><span>${per}${v&&v.por?` · vídeo: ${esc(v.por)}`:''}${c.link?` · <a href="${esc(c.link)}" target="_blank" rel="noopener">ver no CPB mais ↗</a>`:''}</span></div>`}</div>`;
 }
 /* Baixa sozinho (em segundo plano) as 3 versões da Bíblia que ainda não estão salvas, para nunca depender de internet na hora de ler. */
 let warming=false;
@@ -556,7 +559,7 @@ document.addEventListener('click',e=>{const k=e.target.closest('.wk');if(k)openW
 document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.classList&&e.target.classList.contains('wk'))openWeek(+e.target.dataset.w)});
 /* ===== gesto: deslizar para os lados troca de dia (esquerda = próximo, direita = anterior) ===== */
 (()=>{let x0,y0,t0,ok=false;
-  const BLOCK='textarea,input,select,audio,iframe,.tabs,#sheet,#menu,#tool,.rk,table,pre';
+  const BLOCK='textarea,input,select,video,audio,iframe,.tabs,#sheet,#menu,#tool,.rk,table,pre';
   addEventListener('touchstart',e=>{
     ok=false;if(e.touches.length!=1||VIEW!='day'||Dy==7||!D)return;
     if(e.target.closest&&e.target.closest(BLOCK))return;
@@ -756,7 +759,7 @@ if(pushOk())navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 apply();
 const jf=u=>fetchT(u,8000,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>caches.match(u).then(h=>h?h.json():{}).catch(()=>({})));
-Promise.all([loadLesson(),jf('data/capas.json'),jf('data/audios.json'),jf('data/quiz.json')]).then(([d,c,a,z])=>{CAP=c;AUD=a;QZ=z;adopt(d);VIEW='home';draw();refreshLesson();autoSync();retrySends();pushSync();setTimeout(warmOffline,4000);if(/[?&]hoje=1/.test(location.search)){today();history.replaceState(null,'',location.pathname)}}).catch(()=>{$('app').innerHTML='<p class="intro">Não foi possível carregar a lição. Conecte-se à internet uma vez para salvá-la neste aparelho.</p>'});
+Promise.all([loadLesson(),jf('data/capas.json'),jf('data/audios.json'),jf('data/quiz.json'),jf('data/videos.json')]).then(([d,c,a,z,v])=>{CAP=c;AUD=a;QZ=z;VID=v;adopt(d);VIEW='home';draw();refreshLesson();autoSync();retrySends();pushSync();setTimeout(warmOffline,4000);if(/[?&]hoje=1/.test(location.search)){today();history.replaceState(null,'',location.pathname)}}).catch(()=>{$('app').innerHTML='<p class="intro">Não foi possível carregar a lição. Conecte-se à internet uma vez para salvá-la neste aparelho.</p>'});
 </script>
 </body>
 </html>

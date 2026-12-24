@@ -12,6 +12,9 @@ Versão do app para a lição dos jovens: leitura bíblica ao toque, grifos, res
 ## De onde vem a lição
 Do repositório Adventech/sabbath-school-lessons, pastas `src/pt/AAAA-0T-cq` (Lição dos Jovens). A semana vai de **domingo a sábado**. O app busca sozinho o trimestre novo quando ele é publicado; até lá continua mostrando o último.
 
+## Vídeos
+No domingo, o vídeo da semana (Adventech) toca no lugar da capa. A lista fica em `data/videos.json`, atualizada pelo workflow. Semana sem vídeo mostra a capa. Vídeos precisam de internet.
+
 ## Ranking (planilha própria dos jovens)
 1. Crie uma planilha nova em sheets.google.com.
 2. Extensões → Apps Script, cole `apps-script/Code.gs` e salve.
