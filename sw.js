@@ -3,7 +3,7 @@
    Os textos das versões (ACF/AA/NVI) e a lição são guardados pela página no Cache Storage
    (caches "ess-biblia-v1" e "essj-licoes-v1"), que este arquivo não toca. */
 
-const SHELL = "essj-shell-v2";
+const SHELL = "essj-shell-v3";
 const ASSETS = [
   "./",
   "./index.html",
@@ -18,6 +18,7 @@ const ASSETS = [
   "./data/audios.json",
   "./data/quiz.json",
   "./data/videos.json",
+  "./data/videos-manual.json",
   "./config.js"
 ];
 
