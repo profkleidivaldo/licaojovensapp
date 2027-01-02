@@ -61,5 +61,11 @@
    "por": "Adventismo Vivo"
   }
  },
- "2027-01-cq": {}
+ "2027-01-cq": {
+  "1": {
+   "src": "https://sabbath-school-media-tmp.s3.amazonaws.com/pt/vivo/pt-vivo-inv-2027-01-01.mp4",
+   "thumb": "https://sabbath-school-media-tmp.s3.amazonaws.com/pt/vivo/pt-vivo-inv-2027-01-01.webp",
+   "por": "Adventismo Vivo"
+  }
+ }
 }
